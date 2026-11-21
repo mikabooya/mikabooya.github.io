@@ -860,6 +860,8 @@ a.media:hover > img { transform: scale(1.02); }
 /* Mid widths: the intro columns are narrower, so the cats overhang less */
 @media (max-width: 1400px) {
   .polaroid--cats { width: 55%; margin-top: -22%; margin-right: -15%; }
+  /* nudge both photos toward the center by about half the free space before the text */
+  .about-photos { margin-left: clamp(0px, (100vw - 1100px) * 0.16, 48px); }
 }
 
 /* Desk: below 1180px the hand-placed layout gets cramped, so polaroids flow */
