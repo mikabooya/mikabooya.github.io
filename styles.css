@@ -328,7 +328,9 @@ body.page-exit { animation: fadeOut 0.3s ease-in forwards; }
   padding: 22px;
   overflow: hidden;               /* the visual may bleed off the edges */
   display: grid;
+  grid-template-columns: minmax(0, 1fr);   /* a wide title can't stretch the card's column */
   grid-template-rows: auto 1fr auto;
+  container-type: inline-size;              /* titles size from the card's width (cqi) */
   background: var(--card-color);
   color: var(--card-ink);         /* tonal ink: description, title and labels */
 }
@@ -355,7 +357,10 @@ a.card:hover { color: var(--card-ink); }
   position: relative;
   z-index: 1;
   font-family: var(--font-sans);
-  font-size: clamp(64px, 9.5vw, 150px);
+  /* Same size on every card, set so the longest title ("confidance",
+     ~4.75em wide) always fits inside the card's padding (cqi = the
+     card's inner width). */
+  font-size: clamp(40px, 20.5cqi, 150px);
   font-weight: 500;
   line-height: 1;                 /* keeps descenders (the y in veryfi) clear of the labels */
   letter-spacing: -0.045em;
@@ -369,11 +374,17 @@ a.card:hover { color: var(--card-ink); }
   z-index: 2;
   margin-top: 12px;               /* clearance for title descenders (the y in veryfi) */
   display: flex;
+  flex-wrap: wrap;                /* wraps instead of running off the card */
   justify-content: space-between;
   align-items: baseline;
   gap: var(--space-2) var(--space-4);
   font-size: var(--fs-label);
-  white-space: nowrap;
+}
+.card-meta > * { white-space: nowrap; }
+/* Narrow cards (just before the grid drops to one column): let the
+   description use the full width so it stays clear of the title */
+@container (max-width: 420px) {
+  .card .card-desc { max-width: 100%; }
 }
 
 /* No hover animation: the cards stay static (still clickable links) */
@@ -864,7 +875,6 @@ a.media:hover > img { transform: scale(1.02); }
   .grid-3 { grid-template-columns: 1fr; }
   .card { padding: 20px; aspect-ratio: 1 / 1; }   /* 3:2 is too short for the 3 zones on a phone */
   .card-desc { max-width: 78%; font-size: var(--fs-label); }
-  .card-meta { flex-wrap: wrap; white-space: normal; }
   /* Hero: text stacks at the top and bottom, clear of the centered name */
   .hero-down { bottom: 28px; }
   .site-nav { gap: var(--space-4); }
