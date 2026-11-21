@@ -686,6 +686,7 @@ a.media:hover > img { transform: scale(1.02); }
 }
 .about-intro .headline { font-size: clamp(40px, 4.4vw, 56px); margin-bottom: var(--space-6); }
 .about-intro-text .blurb { max-width: 560px; color: var(--text-body); }
+.about-intro-text { align-self: start; margin-top: clamp(48px, 9vw, 150px); }   /* sits beside the photo, not centered on both polaroids */
 
 /* Polaroid: cream frame, color "photo" area, caption strip.
    Tilt comes from --tilt; about.js adds the drag offset (--drag-x / --drag-y). */
@@ -736,14 +737,16 @@ a.media:hover > img { transform: scale(1.02); }
 
 /* Photo polaroid in the intro */
 /* Left column: her photo, with the cats snapshot tucked over its corner */
-.about-photos { justify-self: center; width: min(100%, 400px); }
+.about-photos { justify-self: start; width: min(100%, 400px); }
 .polaroid--photo { --tilt: -3deg; width: 100%; }
 .polaroid--photo img { width: 100%; aspect-ratio: 1; object-fit: cover; pointer-events: none; }
 .polaroid-hello { font-size: 20px; font-weight: 600; letter-spacing: var(--tracking-headline); }
 .polaroid--photo .label { margin-top: var(--space-2); }
 
 /* Cats polaroid: smaller, overlapping the photo's bottom-right corner */
-.polaroid--cats { --tilt: 4deg; position: relative; z-index: 2; width: 70%; margin: 10px -14% 0 auto; }
+/* On load it covers the right end of the photo caption and pokes out past the photo's right edge */
+.polaroid--cats { --tilt: 3deg; position: relative; z-index: 2; width: 70%; margin: -31% -34% 0 auto; }
+.polaroid-caption--lower { text-transform: none; }   /* sentence caption stays lowercase */
 .polaroid--cats img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; pointer-events: none; }
 
 /* The desk: polaroids placed by hand on wide screens */
@@ -854,6 +857,11 @@ a.media:hover > img { transform: scale(1.02); }
   .timeline li > :last-child { grid-column: 1 / -1; }
 }
 
+/* Mid widths: the intro columns are narrower, so the cats overhang less */
+@media (max-width: 1400px) {
+  .polaroid--cats { width: 55%; margin-top: -22%; margin-right: -15%; }
+}
+
 /* Desk: below 1180px the hand-placed layout gets cramped, so polaroids flow */
 @media (max-width: 1180px) {
   .desk { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: var(--space-8) var(--space-6); min-height: 0; }
@@ -875,7 +883,8 @@ a.media:hover > img { transform: scale(1.02); }
   .accent-card { transform: none; }
   .about-intro { gap: var(--space-8); }
   .about-photos { width: min(100%, 320px); }
-  .polaroid--cats { margin-right: -4%; }
+  .polaroid--cats { width: 70%; margin: 10px -4% 0 auto; }   /* stacked: tucked under the photo, caption stays readable */
+  .about-intro-text { margin-top: 0; }
 }
 
 @media (max-width: 640px) {

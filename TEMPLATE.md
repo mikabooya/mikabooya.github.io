@@ -186,4 +186,4 @@ A polaroid is a cream frame with a project-color "photo" area and a caption stri
 - Under 1180px the desk turns into a wrapped row; under 768px polaroids stack in one column and dragging is off.
 - Links inside a polaroid stay clickable (dragging starts only off links).
 - **Captions:** every polaroid caption is a plain `.polaroid-caption.label` (Space Mono caps), photo polaroids included. Space Mono covers Vietnamese, so names like "bốc" need no extra font.
-- **Intro photos:** `.about-photos` holds mika's photo polaroid and the smaller cats polaroid (`.polaroid--cats`, 4:3 photo) tucked just under its corner. Keep the cats clear of the photo's caption.
+- **Intro photos:** `.about-photos` holds mika's photo polaroid and the smaller cats polaroid (`.polaroid--cats`, 4:3 photo) overlapping its bottom-right corner on load (covers the right end of the photo caption, pokes out past the photo; smaller from 1400px down, tucked below it when stacked). Its caption adds `.polaroid-caption--lower` so the sentence stays lowercase.
