@@ -111,7 +111,7 @@ Then add a card to the work grid in `index.html`. Every project card is the same
 
 - **No images or graphics on cards.** The card color, the description and the wordmark carry it.
 - **A project without a case study yet** uses a `<div class="card …">` instead of `<a>`, so it isn't clickable.
-- **Every card title** is a plain `<h3 class="card-wordmark">` in lowercase, including confidance.
+- **Every card title** is a plain `<h3 class="card-wordmark">` in lowercase, including confidance. Titles are `clamp(36px, 18cqi, 140px)`, so "confidance" fills about 85% of the card's inner width. Don't push it past ~90%: glyph overhang and font rendering differ between browsers.
 
 Missing info goes in as `<span class="todo">[todo: …]</span>`, which renders as a muted caps placeholder. Don't invent numbers.
 
@@ -165,7 +165,7 @@ Add `paper` to anything that should look like a printed sheet on a dark desk. To
 
 ## After changing styles.css or main.js
 
-Every page links them as `styles.css?v=17` and `main.js?v=17`. Raise the number on every page, for example to `?v=18`, when you change either file. Otherwise visitors whose browser cached the old file will keep seeing it for up to 10 minutes after a deploy.
+Every page links them as `styles.css?v=18` and `main.js?v=18`. Raise the number on every page, for example to `?v=19`, when you change either file. Otherwise visitors whose browser cached the old file will keep seeing it for up to 10 minutes after a deploy.
 
 ## Polaroids (about page)
 
@@ -185,3 +185,5 @@ A polaroid is a cream frame with a project-color "photo" area and a caption stri
 - On the desk, `data-polaroid="…"` sets its spot, width and tilt in `styles.css` (section 11). To add one, give it a new name and add a line next to the others. Keep the about_mika text uncovered on load.
 - Under 1180px the desk turns into a wrapped row; under 768px polaroids stack in one column and dragging is off.
 - Links inside a polaroid stay clickable (dragging starts only off links).
+- **Captions:** every polaroid caption is a plain `.polaroid-caption.label` (Space Mono caps), photo polaroids included. Space Mono covers Vietnamese, so names like "bốc" need no extra font.
+- **Intro photos:** `.about-photos` holds mika's photo polaroid and the smaller cats polaroid (`.polaroid--cats`, 4:3 photo) tucked just under its corner. Keep the cats clear of the photo's caption.

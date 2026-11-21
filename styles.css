@@ -358,9 +358,9 @@ a.card:hover { color: var(--card-ink); }
   z-index: 1;
   font-family: var(--font-sans);
   /* Same size on every card, set so the longest title ("confidance",
-     ~4.75em wide) always fits inside the card's padding (cqi = the
-     card's inner width). */
-  font-size: clamp(40px, 20.5cqi, 150px);
+     ~4.75em wide) fills ~85% of the card's inner width (cqi), leaving
+     room for glyph overhang and font-rendering differences. */
+  font-size: clamp(36px, 18cqi, 140px);
   font-weight: 500;
   line-height: 1;                 /* keeps descenders (the y in veryfi) clear of the labels */
   letter-spacing: -0.045em;
@@ -735,10 +735,16 @@ a.media:hover > img { transform: scale(1.02); }
 }
 
 /* Photo polaroid in the intro */
-.polaroid--photo { --tilt: -3deg; justify-self: center; width: min(100%, 400px); }
+/* Left column: her photo, with the cats snapshot tucked over its corner */
+.about-photos { justify-self: center; width: min(100%, 400px); }
+.polaroid--photo { --tilt: -3deg; width: 100%; }
 .polaroid--photo img { width: 100%; aspect-ratio: 1; object-fit: cover; pointer-events: none; }
 .polaroid-hello { font-size: 20px; font-weight: 600; letter-spacing: var(--tracking-headline); }
 .polaroid--photo .label { margin-top: var(--space-2); }
+
+/* Cats polaroid: smaller, overlapping the photo's bottom-right corner */
+.polaroid--cats { --tilt: 4deg; position: relative; z-index: 2; width: 70%; margin: 10px -14% 0 auto; }
+.polaroid--cats img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; pointer-events: none; }
 
 /* The desk: polaroids placed by hand on wide screens */
 .desk-section { padding-bottom: var(--space-10); }
@@ -868,7 +874,8 @@ a.media:hover > img { transform: scale(1.02); }
   .split, .about-intro, .strip { grid-template-columns: 1fr; }
   .accent-card { transform: none; }
   .about-intro { gap: var(--space-8); }
-  .polaroid--photo { width: min(100%, 320px); }
+  .about-photos { width: min(100%, 320px); }
+  .polaroid--cats { margin-right: -4%; }
 }
 
 @media (max-width: 640px) {
